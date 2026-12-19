@@ -1,0 +1,18 @@
+[Unit]
+Description=Matrix <-> Antigravity CLI (agy) Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/matrix-agy-bridge
+Environment=PYTHONUNBUFFERED=1
+Environment=BRIDGE_ENV_FILE=%h/matrix-agy-bridge/config.env
+ExecStart=/usr/bin/env python3 %h/matrix-agy-bridge/bridge.py
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

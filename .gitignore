@@ -1,0 +1,17 @@
+# Local secrets & runtime state
+config.env
+.env
+*.env
+!*.env.example
+state.json
+*.key
+*.db
+*.sqlite
+
+# Inbound media cache & Python artifacts
+inbound/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
